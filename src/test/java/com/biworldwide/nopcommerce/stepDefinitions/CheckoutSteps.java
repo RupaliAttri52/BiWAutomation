@@ -59,8 +59,8 @@ public class CheckoutSteps extends BaseClass {
             FileUtils.copyFile(src, new File(screenshotPath));
             test.fail("Scenario Failed").addScreenCaptureFromPath(screenshotPath);
         }
-//        extent.flush();
-//         tearDown(); // close browser
+        extent.flush();
+         tearDown(); // close browser
     }
 
     // ---------------- Scenario 1: Registration ----------------
