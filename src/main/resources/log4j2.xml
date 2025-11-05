@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="INFO" monitorInterval="30">
+
+    <!-- ===== Appenders ===== -->
+    <Appenders>
+
+        <!-- Console Appender (shows logs in terminal) -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss} [%t] %-5level %logger{36} - %msg%n"/>
+        </Console>
+
+        <!-- Rolling File Appender (saves logs in files) -->
+        <RollingFile name="FileLogger"
+                     fileName="logs/automation.log"
+                     filePattern="logs/automation-%d{yyyy-MM-dd}.log.gz">
+
+            <PatternLayout>
+                <Pattern>%d{yyyy-MM-dd HH:mm:ss} %-5p [%c{1}:%L] - %m%n</Pattern>
+            </PatternLayout>
+
+            <Policies>
+                <!-- Create new log file daily -->
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <!-- Optionally roll over if file exceeds 10MB -->
+                <SizeBasedTriggeringPolicy size="10MB"/>
+            </Policies>
+        </RollingFile>
+
+    </Appenders>
+
+    <!-- ===== Loggers ===== -->
+    <Loggers>
+
+        <!-- Application specific logs (your project packages) -->
+        <Logger name="com.biworldwide.nopcommerce" level="info" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="FileLogger"/>
+        </Logger>
+
+        <!-- Root logger (applies globally) -->
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="FileLogger"/>
+        </Root>
+
+    </Loggers>
+</Configuration>
