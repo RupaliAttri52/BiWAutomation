@@ -5,7 +5,6 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
@@ -23,7 +22,6 @@ public class RegisterPage {
     By confirmPassword = id("ConfirmPassword");
     By registerButton = id("register-button");
     By successMessage = By.className("result");
-//    By continueButton= By.xpath("//a[text()='Continue']");
     By logOutLink= By.linkText("Log out");
 
     public RegisterPage(WebDriver driver) {
@@ -55,8 +53,6 @@ public class RegisterPage {
         wait.until(ExpectedConditions.elementToBeClickable(continueBtn));
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", continueBtn);
 
-        //Thread.sleep(5000);
-    //    driver.findElement(continueButton).click();
         driver.findElement(logOutLink).click();
         Thread.sleep(5000);
     }

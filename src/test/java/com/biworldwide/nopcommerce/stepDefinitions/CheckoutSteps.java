@@ -66,7 +66,8 @@ public class CheckoutSteps extends BaseClass {
     // ---------------- Scenario 1: Registration ----------------
     @Given("the user launches the nopCommerce website")
     public void launchWebsite() {
-        setUp();
+        System.out.println("env is "+ ConfigReader.get("env"));
+        setUp(ConfigReader.get("defaultBrowser"), ConfigReader.get("baseUrl"));
         driver = getDriver();
         homePage = new HomePage(driver);
         test = extent.createTest("Register New User Scenario");
@@ -99,8 +100,6 @@ public class CheckoutSteps extends BaseClass {
     @Given("the user is a returning customer")
     public void returningCustomer() {
         System.out.println("Test");
-        //Rupali.Attri@test.com
-        //Rupali@123
         homePage.clickLogin();
         loginPage = new LoginPage(driver);
         test = extent.createTest("Product Added to Cart Scenario");
@@ -117,11 +116,11 @@ public class CheckoutSteps extends BaseClass {
     @When("adds a product to the shopping cart")
     public void addProductToCart() {
         productPage = new ProductPage(driver);
-        homePage.selectFirstProduct();
+        productPage.selectFirstProduct();
         productPage.addToCart();
 
-//        productName = "Build your own computer"; // adjust according to product
-//        test.pass("Product added to cart: " + productName);
+        productName = "Apple iCam";
+        test.pass("Product added to cart: " + productName);
     }
 
     @Then("validate the product is appearing in the cart")

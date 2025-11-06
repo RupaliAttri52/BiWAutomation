@@ -1,4 +1,5 @@
 package com.biworldwide.nopcommerce.pages;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -13,11 +14,10 @@ public class CheckoutPage {
 
 
     By billingContinueBtn = By.cssSelector("button.new-address-next-step-button");
-    By shippingContinueBtn= By.cssSelector("button.shipping-method-next-step-button");
+    By shippingContinueBtn = By.cssSelector("button.shipping-method-next-step-button");
     By paymentContinueBtn = By.cssSelector("button.payment-method-next-step-button");
-    By confirmOrderBtn    = By.cssSelector("button.confirm-order-next-step-button");
-    By orderSuccessMsg    = By.cssSelector("div.section.order-completed div.title");
-    By orderNumberText    = By.cssSelector("div.order-number strong");
+    By confirmOrderBtn = By.cssSelector("button.confirm-order-next-step-button");
+    By orderNumberText = By.cssSelector("div.order-number strong");
 
     public CheckoutPage(WebDriver driver) {
         this.driver = driver;
@@ -31,7 +31,7 @@ public class CheckoutPage {
     }
 
     public void verifyCheckoutSuccessMessage() {
-        boolean msg=driver.findElement(By.xpath("//h2[text()='Your order has been successfully processed!']")).isDisplayed();
+        boolean msg = driver.findElement(By.xpath("//h2[text()='Your order has been successfully processed!']")).isDisplayed();
         if (msg) {
             System.out.println("Order success message is displayed: " + driver.findElement(By.xpath("//h2[text()='Your order has been successfully processed!']")).getText());
         }
@@ -47,15 +47,15 @@ public class CheckoutPage {
 
     public void fillOrderDetails() {
         //verify details auto-updated
-        String firstName=driver.findElement(By.xpath("//label[@for=\"BillingNewAddress_FirstName\"]/following-sibling::input")).getAttribute("value");
-        System.out.println("FirstName is: "+firstName);
+        String firstName = driver.findElement(By.xpath("//label[@for=\"BillingNewAddress_FirstName\"]/following-sibling::input")).getAttribute("value");
+        System.out.println("FirstName is: " + firstName);
 
 
-        String lastName=driver.findElement(By.xpath("//label[@for=\"BillingNewAddress_LastName\"]/following-sibling::input")).getAttribute("value");
-        System.out.println("Lastname is: "+lastName);
+        String lastName = driver.findElement(By.xpath("//label[@for=\"BillingNewAddress_LastName\"]/following-sibling::input")).getAttribute("value");
+        System.out.println("Lastname is: " + lastName);
 
         String email = driver.findElement(By.xpath("//label[@for=\"BillingNewAddress_Email\"]/following-sibling::input")).getAttribute("value");
-        System.out.println("email is: "+email);
+        System.out.println("email is: " + email);
 
         //Select state from drop down
         Select select = new Select(driver.findElement(By.id("BillingNewAddress_StateProvinceId")));
@@ -74,18 +74,16 @@ public class CheckoutPage {
         //click cont. button
 
         driver.findElement(By.xpath("//*[@class='button-1 new-address-next-step-button']")).click();
-        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
-        WebElement shippingMethod=driver.findElement(By.xpath("//input[@value='Ground___Shipping.FixedByWeightByTotal']"));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebElement shippingMethod = driver.findElement(By.xpath("//input[@value='Ground___Shipping.FixedByWeightByTotal']"));
 
         wait.until(ExpectedConditions.elementToBeClickable(shippingMethod));
 
         // on shipping address
         shippingMethod.click();
 
-
-
-// click on continue button
-        WebElement continueShippingBtn=driver.findElement(By.xpath("//button[@class='button-1 shipping-method-next-step-button']"));
+        // click on continue button
+        WebElement continueShippingBtn = driver.findElement(By.xpath("//button[@class='button-1 shipping-method-next-step-button']"));
         wait.until(ExpectedConditions.elementToBeClickable(continueShippingBtn));
         continueShippingBtn.click();
 
@@ -102,6 +100,6 @@ public class CheckoutPage {
         // click on confirm order
         driver.findElement(By.xpath("//*[@class='button-1 confirm-order-next-step-button']")).click();
 
-        }
+    }
 }
 

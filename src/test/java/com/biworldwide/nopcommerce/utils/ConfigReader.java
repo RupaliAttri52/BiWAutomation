@@ -11,9 +11,11 @@ public class ConfigReader {
     public static Properties getProperties() {
         if (prop == null) {
             prop = new Properties();
+            String env=System.getProperty("environment");
+            System.out.println(env);
             try {
                 FileInputStream fis = new FileInputStream(
-                        System.getProperty("user.dir") + "/src/test/resources/config.properties");
+                        System.getProperty("user.dir") + "/src/test/resources/config_"+env+".properties");
 
                 prop.load(fis);
             } catch (IOException e) {

@@ -5,17 +5,20 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-//import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
 
 public class ShoppingCartPage {
     WebDriver driver;
 
     By productNameInCart = By.cssSelector("table.cart tbody tr td.product a");
-    By checkoutBtn       = By.id("checkout");
+
 
     public ShoppingCartPage(WebDriver driver) {
         this.driver = driver;
-        //PageFactory.initElements(driver,this);
     }
 
     public void verifyProductInCart(String expectedProductName) {
@@ -33,7 +36,10 @@ public class ShoppingCartPage {
 
         //click on checkout button
         WebElement checkoutButton = driver.findElement(By.id("checkout"));
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.elementToBeClickable(checkoutButton));
         checkoutButton.click();
     }
+
 }
 
