@@ -13,6 +13,8 @@ import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import io.cucumber.java.en.*;
 import org.apache.commons.io.FileUtils;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.OutputType;
@@ -39,8 +41,10 @@ public class CheckoutSteps extends BaseClass {
 
     // Store credentials
     static String email;
-    static String password;
     String productName = "Apple iCam";
+
+    private static final Logger logger = LogManager.getLogger(CheckoutSteps.class);
+
 
     // ---------------- Cucumber Hooks ----------------
     @Before
@@ -63,15 +67,17 @@ public class CheckoutSteps extends BaseClass {
          tearDown(); // close browser
     }
 
+
     // ---------------- Scenario 1: Registration ----------------
     @Given("the user launches the nopCommerce website")
     public void launchWebsite() {
-        System.out.println("env is "+ ConfigReader.get("env"));
+        logger.info("env is "+ ConfigReader.get("env"));
         setUp(ConfigReader.get("defaultBrowser"), ConfigReader.get("baseUrl"));
         driver = getDriver();
         homePage = new HomePage(driver);
         test = extent.createTest("Register New User Scenario");
-        test.log(Status.INFO, "Opened nopCommerce website");
+        test.pass("Opened nopCommerce website");
+        logger.info("test");
     }
 
     @When("the user completes the registration steps")
@@ -81,10 +87,9 @@ public class CheckoutSteps extends BaseClass {
 
         // Generate unique email
         email = "user" + UUID.randomUUID().toString().substring(0, 5) + "@test.com";
-        System.out.println("email is: "+email);
-        //email = "Rupali.Attri@test.com" ;
+        logger.info("email is: "+email);
         registerPage.registerUser("Rupali", "Attri", email, ConfigReader.get("defaultPassword"));
-        test.log(Status.INFO, "Completed registration with email: " + email);
+        test.pass("Completed registration with email: " + email);
     }
 
     @Then("a new account should be created successfully")
@@ -99,16 +104,15 @@ public class CheckoutSteps extends BaseClass {
     // ---------------- Scenario 2: Product in Cart ----------------
     @Given("the user is a returning customer")
     public void returningCustomer() {
-        System.out.println("Test");
         homePage.clickLogin();
         loginPage = new LoginPage(driver);
         test = extent.createTest("Product Added to Cart Scenario");
-        test.log(Status.INFO, "Returning customer ready to login");
+        test.pass("Returning customer ready to login");
     }
 
     @When("the user logs in using newly created credentials")
     public void loginUser() {
-        System.out.println("trying to login iwth email : "+email);
+        System.out.println("trying to login with email : "+email);
         loginPage.login(email, ConfigReader.get("defaultPassword"));
         test.pass("Logged in successfully");
     }
@@ -135,15 +139,16 @@ public class CheckoutSteps extends BaseClass {
     @Given("the user has a product in the cart")
     public void productInCart() {
         //cart table exists when there is some items in the cart
+        test = extent.createTest("Checkout Scenario");
         By checkoutItems = By.cssSelector("table.cart");
-        Assert.assertTrue("Items not added to the Fail",driver.findElement(checkoutItems).isDisplayed());
+        Assert.assertTrue("Items are not added to the Cart",driver.findElement(checkoutItems).isDisplayed());
     }
 
     @When("the user proceeds to checkout and completes the checkout process")
     public void completeCheckout() {
         checkoutPage = new CheckoutPage(driver);
         cartPage.clickCheckout();
-        //test.log(Status.INFO, "Checkout process completed");
+        test.pass("Checkout process completed");
     }
 
     @Then("user fills in the order details")

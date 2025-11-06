@@ -16,3 +16,4 @@ Feature: Order Checkout Process
     And the user has a product in the cart
     When the user proceeds to checkout and completes the checkout process
     Then user fills in the order details
+    And validate the order details should be displayed on the confirmation page
